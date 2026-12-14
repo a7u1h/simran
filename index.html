@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday SIMRAN(MY LOVE) ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1b1035, #090514 80%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    canvas#fireworks {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .container {
+      position: relative;
+      z-index: 5;
+      width: 92%;
+      max-width: 850px;
+      padding: 30px 20px;
+    }
+
+    /* Countdown Section */
+    #countdown-section {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      padding: 45px 25px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      animation: fadeIn 1s ease;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ff9ecd;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5rem;
+      color: #ffd166;
+      text-shadow: 0 0 20px rgba(255, 209, 102, 0.4);
+      margin-bottom: 30px;
+    }
+
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 18px 22px;
+      min-width: 100px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .time-box small {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #cbb6ff;
+    }
+
+    .note {
+      font-size: 0.95rem;
+      color: #d8d8d8;
+      margin-bottom: 20px;
+    }
+
+    /* Preview Button (Taaki aap 12 baje se pehle test kar sakein) */
+    .preview-btn {
+      background: linear-gradient(135deg, #ff4d8d, #ff9a44);
+      border: none;
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      opacity: 0.85;
+    }
+
+    .preview-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 77, 141, 0.6);
+      opacity: 1;
+    }
+
+    /* Wish Section (Hidden until 12:00 AM) */
+    #wish-section {
+      display: none;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 28px;
+      padding: 40px 25px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      animation: popUp 1s ease forwards;
+    }
+
+    .wish-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4rem;
+      background: linear-gradient(90deg, #ffd166, #ff6b9d, #ffd166);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .wish-message {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #f3e8ff;
+      max-width: 650px;
+      margin: 0 auto 30px;
+    }
+
+    /* Photo Collage Grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .photo-card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      aspect-ratio: 3 / 4;
+      transition: transform 0.3s ease;
+    }
+
+    .photo-card:hover {
+      transform: scale(1.05) rotate(1deg);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popUp {
+      0% { opacity: 0; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 500px) {
+      h1 { font-size: 2.7rem; }
+      .wish-title { font-size: 3rem; }
+      .time-box { min-width: 72px; padding: 14px 10px; }
+      .time-box span { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fireworks"></canvas>
+
+  <div class="container">
+    <!-- 1. COUNTDOWN SCREEN -->
+    <div id="countdown-section">
+      <div class="subtitle">Something Special is Coming</div>
+      <h1>Counting Down to Your Birthday ✨</h1>
+
+      <div class="timer">
+        <div class="time-box">
+          <span id="days">00</span>
+          <small>Days</small>
+        </div>
+        <div class="time-box">
+          <span id="hours">00</span>
+          <small>Hours</small>
+        </div>
+        <div class="time-box">
+          <span id="minutes">00</span>
+          <small>Minutes</small>
+        </div>
+        <div class="time-box">
+          <span id="seconds">00</span>
+          <small>Seconds</small>
+        </div>
+      </div>
+
+      <p class="note">12 bajte hi fireworks ke sath aapka surprise khulega! 🎆</p>
+      
+      <!-- Test karne ke liye button (Share karne se pehle chahein to hata dein) -->
+      <button class="preview-btn" onclick="triggerBirthday()">Preview Surprise 🎇</button>
+    </div>
+
+    <!-- 2. BIRTHDAY WISH & PHOTO GALLERY SCREEN -->
+    <div id="wish-section">
+      <div class="subtitle">🎉 It's 12:00 AM 🎉</div>
+      <h2 class="wish-title">Happy Birthday SIMI! ✨</h2>
+      <p class="wish-message">
+        Janamdin ki dher saari shubhkamnayein! 💖<br>
+        Aapki muskurahat hamesha aise hi chamakti rahe, aur aapka har sapna poora ho. 
+        Zindagi ke har mod par aapko khushiyan, sehat aur kamyabi mile. Have the most magical year ahead! 🎂🥂
+      </p>
+
+      <!-- Apni photos ke file names yahan daalein -->
+      <div class="photo-grid">
+        <div class="photo-card"><img src="SIM1.jpeg" alt="Memory 1"></div>
+        <div class="photo-card"><img src="SIM2.jpeg" alt="Memory 2"></div>
+        <div class="photo-card"><img src="SIM3.jpeg" alt="Memory 3"></div>
+        <div class="photo-card"><img src="SIM4.jpeg" alt="Memory 4"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. BIRTHDAY DATE SET KAREIN YAHAN
+    // ==========================================
+    // Format: "Month Day, Year HH:MM:SS"
+    // Example: "December 15, 2026 00:00:00"
+    const birthdayDate = new Date("December 15, 2026 00:00:00").getTime();
+
+    let celebrationStarted = false;
+
+    const timerInterval = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = birthdayDate - now;
+
+      if (distance <= 0) {
+        clearInterval(timerInterval);
+        triggerBirthday();
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = String(days).padStart(2, '0');
+      document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+      document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+      document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+    }, 1000);
+
+    function triggerBirthday() {
+      if (celebrationStarted) return;
+      celebrationStarted = true;
+
+      document.getElementById("countdown-section").style.display = "none";
+      document.getElementById("wish-section").style.display = "block";
+      startFireworks();
+    }
+
+    // ==========================================
+    // 2. FIREWORKS ANIMATION (HTML5 CANVAS)
+    // ==========================================
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    let particles = [];
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.015 + 0.01;
+      }
+
+      update() {
+        this.vy += 0.05; // gravity
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function createFirework() {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * (canvas.height * 0.6);
+      const colors = ["#ff4d8d", "#ffd166", "#06d6a0", "#4cc9f0", "#c77dff", "#ffffff"];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+
+      for (let i = 0; i < 65; i++) {
+        particles.push(new Particle(x, y, color));
+      }
+    }
+
+    function animateFireworks() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, index) => {
+        p.update();
+        p.draw();
+        if (p.alpha <= 0) particles.splice(index, 1);
+      });
+      requestAnimationFrame(animateFireworks);
+    }
+
+    function startFireworks() {
+      animateFireworks();
+      createFirework();
+      setInterval(createFirework, 700);
+    }
+  </script>
+</body>
+</html>
